@@ -1,0 +1,6 @@
+file	public_address	date	sha256	note
+paper/wpiea2024199-print-pdf.pdf	https://www.imf.org/-/media/files/publications/wp/2024/english/wpiea2024199-print-pdf.pdf	2024-09-13 (file of the census, same hash as at scoring)	44a9e3c311d39267f4e15024633d3f1a5dfee2ea0b74737350e74da1d8314a9d	the paper; Appendix A.1 and A.2 read by the code
+eurostat/isoc_eb_ain2_2021.csv	https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_eb_ain2/?format=SDMX-CSV&startPeriod=2021&endPeriod=2021&compressed=false	2026-12-28	d097c8f4232f0827d549f75a8bbcbf8dd48862f54c272c430dfb3adea5a18ffe	Eurostat AI use by NACE group, 2021; used as is
+abs/AB2000MCB02.zip	https://www2.census.gov/programs-surveys/abs/data/2020/AB2000MCB02.zip	2026-12-28	0ed5589bac81dda701827f071d4167e43cfba1bf36b220155b1e144d75298a9e	ABS survey year 2021, national by firm size; column layout only
+abs/AB2000MCB03.zip	https://www2.census.gov/programs-surveys/abs/data/2020/AB2000MCB03.zip	2026-12-28	cbe65b0d749c1d3133c7aaa6160f14e6277aae103b8323d786c10dd29e052a29	ABS survey year 2021, national urban and rural; column layout only
+census_divisions.csv	https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf	2026-12-28	175254876f417276f61829fdf391c197080bc08a4b01a2e7a72c8276cd616931	Census Bureau regions and divisions, typed from the map

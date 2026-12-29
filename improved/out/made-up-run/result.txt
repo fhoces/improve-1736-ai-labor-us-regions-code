@@ -1,0 +1,9 @@
+N commuting zones in the regression: 722 (expected 722)
+clusters (states): 49
+USExposure coefficient (2SLS): 15.471
+standard error, clustered by state: 11.579
+R-squared: 0.01
+first-stage coefficient: 0.007 (0.001)
+first-stage F: 71.6
+SD of USExposure: 0.0350; coefficient times SD (percentage points): 0.542
+interquartile gap of USExposure: 0.0367; coefficient times gap (percentage points): 0.568

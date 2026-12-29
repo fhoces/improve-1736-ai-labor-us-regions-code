@@ -1,0 +1,79 @@
+Frozen note, study 1736: "The Labor Market Impact of Artificial Intelligence: Evidence from US Regions" (Huang, IMF Working Paper 24/199, September 2024)
+Clock (from the command date, as printed): Mon Dec 28 23:18:15 PST 2026
+
+ROUTE
+- Route 3: code of ours written from the paper, tested on made-up files; level 4 at most, mark "our code, never run on the authors' data".
+- Why not route 2: the outcome and most controls come from the ACS microdata of IPUMS ("I use the ACS 5% sample from IPUMS", Section 2.2), which needs a sign-in;
+  the robot control uses IFR data, which are sold. The Census Bureau API now asks for a key (a sign-up form): not used. Nothing of the authors was found since the score
+  (github.com/yh2056 holds one repository, jmp, last changed 2022-11-02, another paper; gh search repos: 0 hits; DataCite by row: 0 candidates).
+- Public inputs used for real: the paper's PDF (Appendix A.1 and A.2 read at run time), and Eurostat isoc_eb_ain2, 2021 (AI use by NACE group).
+  The ABS table by industry (www2.census.gov/programs-surveys/abs/data/2020/AB2000MCB01.zip, 101 MB) is above the 20 MB limit: not fetched, named for the project lead.
+  The two small ABS files of the same release (MCB02, MCB03, national totals only) are kept as the reference for the column layout of the made-up ABS file.
+
+MAIN NUMBER AND MATCH RULE (applies only when the code is run on the real inputs; it cannot be run here)
+- Table 1, column (1), printed page 16: 2SLS coefficient of USExposure on the 2010 to 2021 change in the employment-to-population ratio, -7.511, standard error 3.067
+  (clustered by state), N 722 commuting zones, first-stage coefficient 0.075 (0.010), first-stage F 58.2, R-squared 0.28.
+- Translation in the text (printed pages 14 and 15): one standard deviation more exposure gives 0.976 percentage points lower employment-to-population;
+  75th against 25th percentile: 1.25 percentage points more decline.
+- Match: within 4 percent in levels and the same direction; AND, since the band would also pass a wrong variant, the coefficient must round to the printed digits
+  (-7.511 to three decimals is strict; the 4 percent band, -7.21 to -7.81, and rounding to the printed first decimal -7.5 hold together for a re-run on other ACS files).
+  Both conditions hold together. The standard error is reported beside the coefficient. N 722 is the first gate.
+
+INPUTS (real, with address and release)
+- Paper: https://www.imf.org/-/media/files/publications/wp/2024/english/wpiea2024199-print-pdf.pdf, sha256 44a9e3c3...; Appendix A.1 (47 ABS industries with NAICS codes)
+  and A.2 (27 NAICS to NACE Rev. 2 groups), PDF pages 31 to 34, read by the code.
+- Eurostat isoc_eb_ain2, SDMX-CSV, TIME_PERIOD 2021, file LAST UPDATE as stamped in the file, fetched 2026-12-28; units PC_ENT (percent of enterprises),
+  indicator E_AI_TANY ("enterprises use at least one of the AI technologies"), geo EU27_2020, size GE10 (10 or more persons employed, Eurostat's standard universe).
+- Inputs to be obtained by a user (made-up stand-ins in test/): ABS AB2000MCB01 by industry; CBP county files 1990 (SIC) and 2010 (NAICS); the Autor and Dorn
+  crosswalks (county to commuting zone; PUMA 2000 and PUMA 2010 to commuting zone with afactor; occupation to occ1990dd) and their task scores (RTI, offshorability);
+  a SIC 1987 to NAICS bridge with employment weights; IPUMS ACS extracts 2010 and 2021; industry shocks of robots (IFR) and Chinese imports (BACI) per NAICS group.
+
+CHOICES THE PAPER LEAVES OPEN (switch name in code/settings.py, option chosen, reason)
+- abs_release: survey year 2021, reference year 2020 (Census file AB2000MCB). The paper says modules exist "for the years 2018, 2019, and 2021" and it uses 2021:
+  these are the survey years of the three technology modules before 2023, so 2021 is the survey year.
+- abs_adopt_code: "In use" only (E03x01), not "in testing". The paper: "the number of firms that use a given AI technology".
+- abs_denominator: all firms of the industry (A1), from "Together with information on the total number of firms by industry". Option: total reporting.
+- abs_technologies: AGV, machine learning, machine vision, natural language processing, voice recognition (Section 2.1 lists these five); simple average of the five rates.
+- abs_codes: a printed code that is a NAICS sector ("44", "48") matches the ABS or CBP sector row that starts with it ("44-45", "48-49"); a printed range ("311-312")
+  sums firms (ABS) or employment (CBP) over its members before the rate is taken.
+- eu_indicator: E_AI_TANY, EU27_2020, GE10, unit PC_ENT. The paper's list of technologies matches the 2021 Eurostat list of "at least one" (it leaves out image recognition;
+  Eurostat's any-AI indicator includes it). NACE labels in A.2 are matched to Eurostat codes after writing "C13-15" as C13-C15 and "-" between two divisions as "_"; "D, E" is D_E.
+- textile_naics_a2: A.2 prints "313" for EU group 2 while its label names apparel and leather and A.1 gives 313-316: the code uses 313-316. Option: "313" as printed.
+- Industries without an EU group in A.2 (agriculture, mining, finance, health and others) have a zero EU shift: they add nothing to EUExposure; equation 3 sums over the 27 groups.
+- adoption_2010: zero in every industry (footnote 9), so the shift is the 2021 rate. Units: rates in percent; outcome in percentage points. (A share and a ratio give the same coefficient.)
+- share_denominator: total county employment in CBP (the all-industries row), summed to the commuting zone; shares need not sum to one. Option: sum over classified industries.
+- cbp_suppressed: a cell with an employment-size flag instead of a count gets the midpoint of the flag's range (A 0-19 ... M 100000+, with M set to 100000).
+- sic_bridge: 1990 CBP employment by SIC goes to NAICS by the employment weights of a SIC 1987 to NAICS bridge file (not printed in the paper; the score's flag).
+- acs_samples: IPUMS ACS 5-year samples 2010 (2006-2010) and 2021 (2017-2021), the "5% sample" of the paper; 2000 PUMAs for 2010, 2010 PUMAs for 2021; person weight times afactor.
+- outcome: employed (EMPSTAT 1) aged 16 to 65 over all persons aged 16 to 65, armed forces (EMPSTATD 13, 14, 15) dropped, group quarters kept (the paper drops only the military).
+  Change 2021 minus 2010, times 100.
+- controls (2010 ACS): log population (all ages); shares of population female, aged above 65, white, black, American Indian or Alaska Native, Asian, foreign born (BPL 150 or above);
+  share of employed 16 to 65 with four or more years of college (EDUC 10 or 11); manufacturing share (IND1990 100 to 392) and light manufacturing share (our reading, not printed:
+  IND1990 132 to 152, 160 to 172, 220 to 222: textiles, apparel, paper, printing, leather) of employed 16 to 65; routine share and offshorable share of employed 16 to 65,
+  occupations above the 66th percentile of RTI or offshorability, percentile weighted by 2010 employment (the paper cites Autor and Dorn 2013, who weight by 1980; 1980 data are
+  not in this chain); robot and Chinese import exposures as Bartik sums of 2010 CBP shares times industry shocks read from files (the shocks themselves are not computed here).
+- cz_state: a commuting zone takes the state of its county with the largest 2010 CBP employment; census division from that state; clusters are those states.
+- weights: total 2010 ACS population of the commuting zone (person weight times afactor, all ages).
+- se: clustered by state with the small-sample factor G/(G-1) times (N-1)/(N-K); first-stage F with one instrument is the squared clustered t of the instrument.
+- sd_for_translation: unweighted standard deviation of USExposure across commuting zones; the interquartile gap unweighted. Option: weighted by 2010 population.
+
+TESTS THAT MUST FAIL (planted errors, run by test/plant_errors.py on copies of the code)
+- a wrong filter: armed forces kept in the outcome;
+- a wrong weight: person weights ignored in the commuting zone ratios;
+- a wrong merge key: county FIPS built as state times 100 plus county;
+- a wrong aggregation: the five ABS rates summed instead of averaged; and the 2SLS run without regression weights.
+
+WHAT I HAD SEEN BEFORE THIS NOTE
+- The printed numbers above, the wiki page of the score, Sections 2 and 3 and Table 1 of the paper, Appendix A, the column layout of two ABS national files,
+  and the EU27 values of E_AI_TANY by NACE group for 2021. No result of our code exists: no code has been written.
+
+ADDED Mon Dec 28 23:27:25 PST 2026 (details of stated steps, written after the code and before any run on real data; none was forgotten from a result: no real result exists)
+- footnote 7: the routine score is the one of Acemoglu and Autor (2011), from O*NET; the code reads it from a score file by occ1990dd (column routine_score), not the RTI of Autor and Dorn (2013) as the first note said in passing.
+- 1990 CBP: only four-digit SIC rows are bridged to NAICS (two-digit rows would count employment twice).
+- PUMA key: STATEFIP times 10000 plus PUMA, the key of the Autor and Dorn PUMA crosswalks.
+- First-stage F with one instrument and clustered errors: squared clustered t of the instrument (Kleibergen-Paap form for one instrument).
+
+ADDED BY THE SECOND CHECK, Mon Dec 28 23:45:53 PST 2026 (nothing here was used to choose a result; the main number on made-up files did not move):
+- Eurostat release: the file is the release current on 28 December 2026 (stamp 10/12/26). the 2024 release the author used was not looked for (Eurostat offers no vintages in its API); revised 2021 values, if any, would move EUExposure.
+- The five ABS technologies follow Section 2.1 and footnote 11; the notes of Figure 1 name a different five.
+- Armed forces are dropped from every ACS count, the 2010 population and the controls included, as the code does (Section 2.2), not only from the outcome.

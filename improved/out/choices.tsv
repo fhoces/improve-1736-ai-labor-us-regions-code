@@ -1,0 +1,35 @@
+switch	option_used	place_in_paper	other_options
+abs_release (FILES["abs"])	ABS survey year 2021, reference year 2020 (Census file AB2000MCB01)	Section 2.1: modules "for the years 2018, 2019, and 2021"; "I use the data in 2021"	reference year 2021 (ABS 2022 file)
+ABS_TECHNOLOGIES	"In use" of AGV, machine learning, machine vision, natural language processing, voice recognition	Section 2.1, five technologies; "the number of firms that use"	add "in testing"
+ABS_DENOMINATOR	all firms of the industry (A1)	Section 2.1: "the total number of firms by industry"	firms that answered the item (total reporting)
+ABS_AVERAGE	simple mean of the five rates	Section 2.1: "take the average industry-level adoption rate across AI technologies"	maximum (Appendix D)
+ABS_TOTAL_FILTERS	national, all sizes, all owners	not stated	none
+ADOPTION_2010	zero	footnote 9	none
+EU_INDICATOR, EU_GEO, EU_SIZE, EU_UNIT	E_AI_TANY, EU27_2020, 10 or more persons employed, percent of enterprises	Section 2.1: "at least one of the following AI technologies" in 2021; EU	another country set or size class
+EU_CODE_FIX	A.2 labels written as Eurostat codes (C13-15 as C13-C15, D, E as D_E, pairs of two divisions with "_")	Appendix A.2	none
+TEXTILE_A2_OVERRIDE	313-316 for EU group 2	A.2 prints 313; its label and A.1 give 313-316	313 as printed
+NAICS_SECTOR_SPANS	printed 31, 44, 48 mean the sectors 31-33, 44-45, 48-49	Appendix A.1 and A.2	none
+industries without an EU group	zero EU shift	equation 3 sums over the 27 groups of A.2	none
+SHARE_DENOMINATOR	total county employment of CBP, summed to the commuting zone	equations 2 and 3: L_i	sum over classified industries
+CBP_FLAG_RANGES	midpoint of the employment-size flag of a suppressed cell	not stated	other imputations
+sic_bridge	1990 SIC four-digit employment spread to NAICS by bridge weights	not stated (score flag: mapping of the industry codes not printed)	another bridge
+acs samples	IPUMS ACS 5-year 2010 (2006-2010) and 2021 (2017-2021); 2000 and 2010 PUMAs	Section 2.2: "the ACS 5% sample from IPUMS"	one-year samples
+AGE_MIN, AGE_MAX	16 to 65	Section 2.2	none
+DROP_MILITARY, MILITARY_EMPSTATD	armed forces (EMPSTATD 13, 14, 15) dropped; group quarters kept	Section 2.2: "I drop individuals in the military"	drop institutional group quarters
+USE_PERSON_WEIGHTS	person weight times afactor	Section 2.2: "using census weights"	none
+controls	15 controls of Section 3.1 from the 2010 ACS and CBP	Section 3.1	none
+LIGHT_MANUF_IND1990	textiles, apparel, paper, printing, leather (our reading)	Section 3.1 names the control, not its industries	other lists
+ROUTINE_SCORE_COL, OFFSHORE_SCORE_COL, ROUTINE_PCTILE	above the 66th percentile of the Acemoglu and Autor (2011) routine score and the Autor and Dorn (2013) offshorability	footnotes 7 and 8	none
+PCTILE_WEIGHTS	percentile weighted by 2010 employment	footnote 7 cites Autor and Dorn (2013), who weight by 1980	unweighted; 1980 weights
+robot and import exposures	2010 CBP shares times industry shocks read from files	Section 2.3, by citation of Acemoglu and Restrepo (2020)	the shocks are not computed here
+CZ_STATE_RULE	state of the county with the largest 2010 CBP employment	Section 3.3: clusters by state; division fixed effects	state of the largest population
+REGRESSION_WEIGHTS	2010 population of the commuting zone	Section 3.3	none
+standard errors	clustered by state, factor G/(G-1)(N-1)/(N-K)	Section 3.3 and Table 1 notes	none
+SD_WEIGHTED	unweighted standard deviation and interquartile gap	Section 4.1, the 0.976 and 1.25 translations	population weighted
+the five technologies (second check)	Section 2.1 and footnote 11: machine learning, machine vision, natural language processing, voice recognition, AGV	Section 2.1 and footnote 11; the notes of Figure 1 name another five (voice recognition, speech recognition, text mining among them)	the list of the Figure 1 notes, which the ABS does not hold as named
+Eurostat release (second check)	the release current on 28 December 2026 (file stamp 10/12/26); the 2024 release the author used was not looked for (Eurostat offers no vintages in its API)	Section 2.1: Eurostat 2021	none available; revised 2021 values would move EUExposure
+industries outside A.1 (second check)	zero US shift: CBP employment of industries that A.1 does not list (for example hospitals 622, nursing care 623, motion pictures 512, broadcasting 515) counts in the denominator only	Appendix A.1 lists health care as 621 and information as 511, 517, 518, 519	share denominator over listed industries only (SHARE_DENOMINATOR "classified")
+military in the population (second check)	persons in the armed forces are dropped from all ACS counts: outcome, 2010 population (the regression weight) and controls	Section 2.2: "I drop individuals in the military"	drop them from the outcome only
+college share base (second check)	employed persons aged 16 to 65 with EDUC 10 or 11	Section 3.1: "share of college-educated workers"; Section 2.2 says "share of population with college degrees and above"	all persons, or all adults
+zones that span two states (second check)	such a zone is clustered and given a division by the state of its county with the largest 2010 CBP employment	Section 3.3: clusters by state; census division effects	the state of the largest population; one cluster per state pair
+ACS persons without a zone (second check)	the run stops if any person has a PUMA not in the crosswalk (no silent drop)	Section 2.2: PUMAs mapped to zones by the crosswalks of Autor and Dorn	none
