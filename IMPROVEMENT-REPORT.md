@@ -5,8 +5,8 @@
 | Study | The Labor Market Impact of Artificial Intelligence: Evidence from US Regions |
 | Authors | Yueling Huang, 2024 |
 | Version used | IMF Working Paper WP/24/199, September 2024, https://www.imf.org/en/publications/wp/issues/2024/09/13/the-labor-market-impact-of-artificial-intelligence-evidence-from-us-regions-554845 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, from the public and licensed records it names to Table 1, column (1), tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, from the public and licensed records it names to Table 1, column (1), tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 7.88 dollars at API list prices: 4.04 for the searches, the code and its checks and 3.84 for the second check and this repository |
